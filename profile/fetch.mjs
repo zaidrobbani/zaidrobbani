@@ -1,4 +1,4 @@
-// Reads public GitHub data with the GraphQL API and saves it to profile/data/github.json.
+// Reads GitHub data with the GraphQL API and saves it to profile/data/github.json.
 // Needs GITHUB_TOKEN. Without it, prints a message and exits without an error.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -50,11 +50,12 @@ query($login: String!) {
 const REPO_QUERY = `
 query($login: String!, $after: String) {
   user(login: $login) {
-    repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 100, after: $after) {
-      totalCount
+    # Private repos are only returned when the token can see them (PROFILE_TOKEN).
+    # They count toward languages only; stars and the repo count stay public.
+    repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $after) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        name
+        isPrivate
         stargazerCount
         languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
           edges { size node { name color } }
@@ -73,9 +74,11 @@ let stars = 0;
 const langs = new Map();
 do {
   const r = (await gql(REPO_QUERY, { login, after })).user.repositories;
-  repoCount = r.totalCount;
   for (const repo of r.nodes) {
-    stars += repo.stargazerCount;
+    if (!repo.isPrivate) {
+      repoCount += 1;
+      stars += repo.stargazerCount;
+    }
     for (const e of repo.languages.edges) {
       langs.set(e.node.name, (langs.get(e.node.name) ?? 0) + e.size);
     }
