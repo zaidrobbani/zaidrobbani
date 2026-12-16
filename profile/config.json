@@ -1,0 +1,89 @@
+{
+  "username": "zaidrobbani",
+  "name": "ZAID",
+  "fullName": "Muhammad Zaid Robbani",
+  "role": "Frontend developer & informatics student",
+  "location": "Malang, Indonesia",
+  "headerLink": "https://portofolio-zaidrobbani.vercel.app",
+
+  "avatar": {
+    "file": "avatar.jpg",
+    "crop": { "left": 118, "top": 40, "size": 216 },
+    "backgroundTolerance": 30
+  },
+
+  "about": [
+    { "message": "build: animated GitHub profile made of contribution squares", "date": "today" },
+    { "message": "learn: computer vision research for IS Lab FILKOM UB", "date": "this week" },
+    { "message": "ship: SIMABA FILKOM website, used by 1000+ new students", "date": "Nov 2026" },
+    { "message": "init: started Informatics Engineering at Universitas Brawijaya", "date": "2024" }
+  ],
+
+  "stack": [
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "GSAP", "icon": "gsap" },
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "Compose", "icon": "jetpackcompose" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Figma", "icon": "figma" }
+  ],
+
+  "projects": [
+    {
+      "name": "SIMABA FILKOM",
+      "link": "https://github.com/zaidrobbani",
+      "description": "Led the dev team that built the new-student portal from scratch in 8 months. Used by 1000+ freshmen.",
+      "language": "TypeScript",
+      "tags": ["team lead", "web"]
+    },
+    {
+      "name": "UAKI UB Website",
+      "link": "https://uaki.ub.ac.id",
+      "description": "Official website of UAKI Universitas Brawijaya, built with Next.js and deployed on UB hosting.",
+      "language": "TypeScript",
+      "tags": ["next.js", "deploy"]
+    },
+    {
+      "name": "EM UB Website",
+      "link": "https://github.com/zaidrobbani",
+      "description": "Official site of the Executive Student Board (Eksekutif Mahasiswa) UB with backend data integration.",
+      "language": "JavaScript",
+      "tags": ["react", "tailwind"]
+    },
+    {
+      "name": "Raja Brawijaya",
+      "link": "https://github.com/zaidrobbani",
+      "description": "Responsive event website for the Universitas Brawijaya new student orientation.",
+      "language": "TypeScript",
+      "tags": ["react", "event"]
+    }
+  ],
+
+  "links": {
+    "instagram": "https://instagram.com/zaidrobbani",
+    "github": "https://github.com/zaidrobbani",
+    "linkedin": "https://www.linkedin.com/in/muhammad-zaid-robbani-833545326/",
+    "email": "zaidrabbani65@student.ub.ac.id"
+  },
+
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
