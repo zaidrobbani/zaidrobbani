@@ -139,6 +139,7 @@ const data = {
     followers: u.followers.totalCount,
   },
   languages: [...langs.entries()]
+    .filter(([name]) => !(config.hideLanguages ?? []).includes(name))
     .map(([name, bytes]) => ({ name, bytes }))
     .sort((a, b) => b.bytes - a.bytes),
   calendar: {

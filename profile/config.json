@@ -19,6 +19,8 @@
     { "message": "init: started Informatics Engineering at Universitas Brawijaya", "date": "2024" }
   ],
 
+  "hideLanguages": ["Jupyter Notebook"],
+
   "stack": [
     { "name": "HTML", "icon": "html5" },
     { "name": "CSS", "icon": "css" },
