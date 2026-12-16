@@ -475,7 +475,7 @@ async function cardStreak(mode) {
       txt(ctx, px, y + 23, val, { size: 21, cls: k === 2 ? 'b ac' : 'b' }) +
       txt(ctx, px, y + 41, fit(sub, 12, 240), { size: 12, cls: 'm' }));
   });
-  return finish(ctx, 1280, 300, `Contributions: ${data.calendar.total} in the last year, current streak ${current.len} days, longest streak ${best.len} days`, s, { T: 13, sample: isSample });
+  return finish(ctx, 1280, 300, `Contributions: ${data.calendar.total} in the last year, current streak ${current.len} ${current.len === 1 ? 'day' : 'days'}, longest streak ${best.len} ${best.len === 1 ? 'day' : 'days'}`, s, { T: 13, sample: isSample });
 }
 
 async function cardProjectsTitle(mode) {
