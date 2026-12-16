@@ -37,6 +37,7 @@ query($login: String!) {
     pullRequests { totalCount }
     issues { totalCount }
     contributionsCollection {
+      contributionYears
       totalCommitContributions
       restrictedContributionsCount
       contributionCalendar {
@@ -52,6 +53,7 @@ query($login: String!, $after: String) {
   user(login: $login) {
     # Private repos are only returned when the token can see them (PROFILE_TOKEN).
     # They count toward languages only; stars and the repo count stay public.
+    # Organization repos are added below from the contribution history.
     repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $after) {
       pageInfo { hasNextPage endCursor }
       nodes {
@@ -60,6 +62,23 @@ query($login: String!, $after: String) {
         languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
           edges { size node { name color } }
         }
+      }
+    }
+  }
+}`;
+
+// Repos owned by others (organizations, teammates) where the user made commits or PRs.
+// contributionsCollection spans at most one year, so it is read once per year.
+const LANGS = `languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } }`;
+const CONTRIB_QUERY = `
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository { nameWithOwner isFork owner { login } ${LANGS} }
+      }
+      pullRequestContributionsByRepository(maxRepositories: 100) {
+        repository { nameWithOwner isFork owner { login } ${LANGS} }
       }
     }
   }
@@ -86,6 +105,27 @@ do {
   after = r.pageInfo.hasNextPage ? r.pageInfo.endCursor : null;
 } while (after);
 
+const contributed = new Map();
+for (const year of u.contributionsCollection.contributionYears) {
+  const c = (await gql(CONTRIB_QUERY, {
+    login,
+    from: `${year}-01-01T00:00:00Z`,
+    to: `${year}-12-31T23:59:59Z`,
+  })).user.contributionsCollection;
+  for (const { repository: repo } of [
+    ...c.commitContributionsByRepository,
+    ...c.pullRequestContributionsByRepository,
+  ]) {
+    if (repo.owner.login.toLowerCase() === login.toLowerCase() || repo.isFork) continue;
+    contributed.set(repo.nameWithOwner, repo);
+  }
+}
+for (const repo of contributed.values()) {
+  for (const e of repo.languages.edges) {
+    langs.set(e.node.name, (langs.get(e.node.name) ?? 0) + e.size);
+  }
+}
+
 const cc = u.contributionsCollection;
 const data = {
   fetchedAt: new Date().toISOString(),
@@ -111,4 +151,7 @@ const data = {
 
 await mkdir(path.join(dir, 'data'), { recursive: true });
 await writeFile(path.join(dir, 'data', 'github.json'), JSON.stringify(data, null, 2));
-console.log(`Saved data for ${login}: ${data.calendar.total} contributions, ${repoCount} repos.`);
+console.log(
+  `Saved data for ${login}: ${data.calendar.total} contributions, ${repoCount} public repos, ` +
+    `${contributed.size} contributed repos in languages.`
+);
