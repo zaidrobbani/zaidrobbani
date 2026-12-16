@@ -465,8 +465,8 @@ async function cardStreak(mode) {
   const px = 990;
   const blocks = [
     ['total', data.calendar.total.toLocaleString('en-US'), days.length ? `since ${fmtDate(days[0].date)}` : ''],
-    ['current streak', `${current.len} days`, current.len ? `since ${fmtDate(days[current.start].date)}` : 'start one today'],
-    ['longest streak', `${best.len} days`, best.len ? `${fmtShort(days[best.start].date)} to ${fmtDate(days[best.end].date)}` : ''],
+    ['current streak', `${current.len} ${current.len === 1 ? 'day' : 'days'}`, current.len ? `since ${fmtDate(days[current.start].date)}` : 'start one today'],
+    ['longest streak', `${best.len} ${best.len === 1 ? 'day' : 'days'}`, best.len ? `${fmtShort(days[best.start].date)} to ${fmtDate(days[best.end].date)}` : ''],
   ];
   blocks.forEach(([label, val, sub], k) => {
     const y = 96 + k * 60;

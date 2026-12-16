@@ -36,7 +36,8 @@ jobs:
       - name: Fetch GitHub data
         run: node profile/fetch.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # PROFILE_TOKEN (your own token) also counts private and organization contributions.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Render cards
         run: node profile/render.mjs
